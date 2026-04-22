@@ -30,13 +30,13 @@ class UserResource extends Resource
                     ->email()
                     ->required()
                     ->maxLength(255),
-                Forms\Components\DateTimePicker::make('email_verified_at'),
                 Forms\Components\TextInput::make('password')
                     ->password()
-                    ->required()
+                    ->required(fn (string $operation): bool => $operation === 'create')
+                    ->dehydrated(fn ($state) => filled($state))
                     ->maxLength(255),
                 Forms\Components\Select::make('vehicle_id')
-                    ->relationship('vehicle', 'vehicle_alias')
+                    ->options(\App\Models\Vehicle::pluck('vehicle_alias', 'vehicle_id'))
                     ->searchable()
                     ->nullable(),
             ]);

@@ -22,6 +22,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'vehicle_id',
     ];
 
     /**
@@ -50,5 +51,10 @@ class User extends Authenticatable
     public function vehicle_mobiles()
     {
         return $this->hasMany(VehicleMobile::class);
+    }
+
+    public function vehicle()
+    {
+        return $this->belongsTo(Vehicle::class, 'vehicle_id', 'vehicle_id');
     }
 }

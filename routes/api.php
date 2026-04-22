@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\MasterDataMobileController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -19,4 +20,5 @@ Route::middleware('auth:sanctum')->group(function() {
 
     Route::post('/mobile/check-in', [VehicleMobileController::class, 'checkIn']);
     Route::post('/mobile/check-out', [VehicleMobileController::class, 'checkOut']);
+    Route::get('/mobile/master-outlets', [MasterDataMobileController::class, 'getMasterOutlets']);
 });
